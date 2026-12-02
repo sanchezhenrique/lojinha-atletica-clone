@@ -1,12 +1,2 @@
--- CreateTable
-CREATE TABLE "Product" (
-    "id" TEXT NOT NULL PRIMARY KEY,
-    "name" TEXT NOT NULL,
-    "description" TEXT,
-    "price" REAL NOT NULL,
-    "stock" INTEGER NOT NULL DEFAULT 0,
-    "imageUrl" TEXT,
-    "category" TEXT,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updatedAt" DATETIME NOT NULL
-);
+-- Kept as an empty migration because the original file targeted SQLite.
+-- The PostgreSQL baseline is created in 20261125113155_init.
