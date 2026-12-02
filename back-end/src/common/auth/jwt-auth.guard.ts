@@ -37,8 +37,8 @@ export class JwtAuthGuard implements CanActivate {
       });
 
       if (
-        typeof payload.sub !== 'number' ||
-        !Number.isInteger(payload.sub) ||
+        typeof payload.sub !== 'string' ||
+        payload.sub.length === 0 ||
         (payload.role !== 'USER' && payload.role !== 'ADMIN')
       ) {
         throw new UnauthorizedException('Token inválido');

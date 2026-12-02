@@ -10,7 +10,7 @@ export interface OrderItem {
 
 export interface Order {
   id: string;
-  userId: number;
+  userId: string;
   status: OrderStatus;
   subtotalCents: number;
   totalCents: number;

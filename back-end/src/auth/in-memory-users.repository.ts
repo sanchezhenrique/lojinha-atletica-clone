@@ -31,7 +31,7 @@ export class InMemoryUsersRepository extends UsersRepository {
 
     const user: User = {
       ...data,
-      id: this.nextId,
+      id: `user-${this.nextId}`,
       role: 'USER',
       createdAt: new Date(),
       updatedAt: new Date(),

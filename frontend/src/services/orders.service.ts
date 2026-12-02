@@ -21,7 +21,7 @@ export interface OrderItem {
 
 export interface Order {
   id: string
-  userId: number
+  userId: string
   status: OrderStatus
   subtotalCents: number
   totalCents: number
@@ -41,13 +41,13 @@ export type AdminOrderItem = {
 
 export type AdminOrder = {
   id: string;
-  userId: number;
+  userId: string;
   status: string;
   subtotalCents: number;
   totalCents: number;
   createdAt?: string;
   user?: {
-    id: number;
+    id: string;
     name: string | null;
     email: string;
   };

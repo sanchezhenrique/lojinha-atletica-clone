@@ -8,7 +8,7 @@ import { OrdersRepository } from './orders.repository.js';
 export class OrdersService {
   constructor(private readonly ordersRepository: OrdersRepository) {}
 
-  async create(userId: number, dto: CreateOrderDto): Promise<Order> {
+  async create(userId: string, dto: CreateOrderDto): Promise<Order> {
     const quantitiesByProduct = new Map<number, number>();
     for (const item of dto.items) {
       quantitiesByProduct.set(
@@ -25,7 +25,7 @@ export class OrdersService {
       })),
     );
   }
-  async findMyOrders(userId: number): Promise<Order[]> {
+  async findMyOrders(userId: string): Promise<Order[]> {
     return this.ordersRepository.findMyOrders(userId);
   }
   async findAll(): Promise<Order[]> {

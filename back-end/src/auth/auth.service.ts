@@ -81,7 +81,7 @@ export class AuthService {
     }
 
     const payload = {
-      sub: Number(user.id),
+      sub: user.id,
       role: user.role,
     };
 

@@ -14,13 +14,13 @@ type DatabaseProduct = {
 
 type DatabaseOrder = {
   id: string;
-  userId: number;
+  userId: string;
   status: 'PENDING';
   subtotal: Prisma.Decimal;
   total: Prisma.Decimal;
   createdAt: Date;
   user?: {
-    id: number;
+    id: string;
     name: string | null;
     email: string;
   };
@@ -49,7 +49,7 @@ export class PrismaOrdersRepository extends OrdersRepository {
     super();
   }
 
-  async create(userId: number, items: CheckoutItem[]): Promise<Order> {
+  async create(userId: string, items: CheckoutItem[]): Promise<Order> {
     return this.prisma.$transaction(async (transaction) => {
       const db = transaction as unknown as OrderTransaction;
       const products = await db.product.findMany({
@@ -118,7 +118,7 @@ export class PrismaOrdersRepository extends OrdersRepository {
     });
   }
 
-  async findMyOrders(userId: number): Promise<Order[]> {
+  async findMyOrders(userId: string): Promise<Order[]> {
     const orders = await this.prisma.order.findMany({
       where: { userId },
       include: { items: true },

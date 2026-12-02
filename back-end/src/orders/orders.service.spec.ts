@@ -7,7 +7,7 @@ function ordersRepository(): OrdersRepository {
   return {
     create: vi.fn().mockResolvedValue({
       id: 'order-1',
-      userId: 7,
+      userId: 'user-7',
       status: 'PENDING',
       subtotalCents: 9980,
       totalCents: 9980,
@@ -22,7 +22,7 @@ describe('OrdersService', () => {
     const orders = ordersRepository();
     const service = new OrdersService(orders);
 
-    await service.create(7, {
+    await service.create('user-7', {
       items: [
         { productId: 1, quantity: 1 },
         { productId: 1, quantity: 2 },
@@ -30,7 +30,7 @@ describe('OrdersService', () => {
       ],
     });
 
-    expect(orders.create).toHaveBeenCalledWith(7, [
+    expect(orders.create).toHaveBeenCalledWith('user-7', [
       { productId: 1, quantity: 3 },
       { productId: 2, quantity: 1 },
     ]);
@@ -43,7 +43,7 @@ describe('OrdersService', () => {
     const service = new OrdersService(orders);
 
     await expect(
-      service.create(7, { items: [{ productId: 1, quantity: 1 }] }),
+      service.create('user-7', { items: [{ productId: 1, quantity: 1 }] }),
     ).rejects.toBe(failure);
   });
 });

@@ -17,7 +17,7 @@ enum OrderStatus {
 }
 
 model User {
-  id           Int         @id @default(autoincrement())
+  id           String      @id @default(cuid())
   email        String      @unique
   name         String?
   passwordHash String
@@ -57,7 +57,7 @@ enum Role {
 
 model Order {
   id        String      @id @default(cuid())
-  userId    Int
+  userId    String
   status    OrderStatus @default(PENDING)
   subtotal  Decimal     @db.Decimal(10, 2)
   total     Decimal     @db.Decimal(10, 2)
@@ -78,7 +78,7 @@ model OrderItem {
   order       Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
   product     Product @relation(fields: [productId], references: [id], onDelete: Restrict)
   user        User?   @relation(fields: [userId], references: [id])
-  userId      Int?
+  userId      String?
 
   @@index([orderId])
   @@index([productId])

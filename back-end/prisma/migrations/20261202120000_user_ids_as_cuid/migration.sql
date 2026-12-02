@@ -1,0 +1,15 @@
+-- User IDs are CUID strings, so order ownership references must also be strings.
+ALTER TABLE "Order" DROP CONSTRAINT IF EXISTS "Order_userId_fkey";
+ALTER TABLE "OrderItem" DROP CONSTRAINT IF EXISTS "OrderItem_userId_fkey";
+
+ALTER TABLE "OrderItem" ADD COLUMN IF NOT EXISTS "userId" TEXT;
+ALTER TABLE "Order" ALTER COLUMN "userId" TYPE TEXT USING "userId"::TEXT;
+ALTER TABLE "OrderItem" ALTER COLUMN "userId" TYPE TEXT USING "userId"::TEXT;
+
+ALTER TABLE "User" ALTER COLUMN "id" DROP DEFAULT;
+ALTER TABLE "User" ALTER COLUMN "id" TYPE TEXT USING "id"::TEXT;
+
+ALTER TABLE "Order" ADD CONSTRAINT "Order_userId_fkey"
+  FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_userId_fkey"
+  FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE SET NULL ON UPDATE CASCADE;

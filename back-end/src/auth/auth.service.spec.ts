@@ -84,7 +84,7 @@ describe('AuthService', () => {
     });
 
     expect(result).toEqual({
-      id: expect.any(Number),
+      id: expect.any(String),
       name: 'Henrique Sanchez',
       email: 'henrique@usp.br',
     });

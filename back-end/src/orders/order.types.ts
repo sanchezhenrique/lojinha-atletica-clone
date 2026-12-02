@@ -9,14 +9,14 @@ export interface OrderItem {
 }
 
 export type OrderUser = {
-  id: number;
+  id: string;
   name: string | null;
   email: string;
 };
 
 export interface Order {
   id: string;
-  userId: number;
+  userId: string;
   status: OrderStatus;
   subtotalCents: number;
   totalCents: number;

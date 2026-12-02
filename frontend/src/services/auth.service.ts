@@ -3,7 +3,7 @@ import { apiFetch } from './api';
 export interface AuthResponse {
   access_token: string;
   user: {
-    id: number;
+    id: string;
     email: string;
     name: string | null;
     role: 'USER' | 'ADMIN';

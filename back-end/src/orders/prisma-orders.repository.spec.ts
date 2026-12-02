@@ -18,8 +18,8 @@ function createRepository(options?: { updateCount?: number; products?: unknown[]
     },
     order: {
       create: vi.fn().mockResolvedValue({
-        id: 1,
-        userId: 7,
+        id: 'order-1',
+        userId: 'user-7',
         status: 'PENDING',
         subtotal: new Prisma.Decimal('99.80'),
         total: new Prisma.Decimal('99.80'),
@@ -51,7 +51,7 @@ describe('PrismaOrdersRepository', () => {
   it('calcula preços no banco, persiste pedido e baixa estoque dentro da transação', async () => {
     const { repository, transaction, prisma } = createRepository();
 
-    const order = await repository.create(7, [{ productId: 1, quantity: 2 }]);
+    const order = await repository.create('user-7', [{ productId: 1, quantity: 2 }]);
 
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
     expect(transaction.product.updateMany).toHaveBeenCalledWith({
@@ -60,7 +60,7 @@ describe('PrismaOrdersRepository', () => {
     });
     expect(transaction.order.create).toHaveBeenCalledTimes(1);
     expect(order).toMatchObject({
-      userId: 7,
+      userId: 'user-7',
       subtotalCents: 9980,
       totalCents: 9980,
       items: [{ productId: 1, quantity: 2, unitPriceCents: 4990 }],
@@ -71,7 +71,7 @@ describe('PrismaOrdersRepository', () => {
     const { repository, transaction } = createRepository({ products: [] });
 
     await expect(
-      repository.create(7, [{ productId: 1, quantity: 1 }]),
+      repository.create('user-7', [{ productId: 1, quantity: 1 }]),
     ).rejects.toBeInstanceOf(NotFoundException);
     expect(transaction.product.updateMany).not.toHaveBeenCalled();
     expect(transaction.order.create).not.toHaveBeenCalled();
@@ -81,7 +81,7 @@ describe('PrismaOrdersRepository', () => {
     const { repository, transaction } = createRepository({ updateCount: 0 });
 
     await expect(
-      repository.create(7, [{ productId: 1, quantity: 2 }]),
+      repository.create('user-7', [{ productId: 1, quantity: 2 }]),
     ).rejects.toBeInstanceOf(ConflictException);
     expect(transaction.order.create).not.toHaveBeenCalled();
   });
