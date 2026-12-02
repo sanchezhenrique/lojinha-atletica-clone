@@ -93,10 +93,7 @@ export class PrismaProductsRepository extends ProductsRepository {
       if (this.isRecordNotFound(error)) {
         return false;
       }
-      if (
-        error instanceof Prisma.PrismaClientKnownRequestError &&
-        error.code === 'P2003'
-      ) {
+      if (this.hasPrismaErrorCode(error, 'P2003')) {
         throw new ConflictException(
           'Não é possível excluir um produto que possui pedidos',
         );
@@ -120,9 +117,15 @@ export class PrismaProductsRepository extends ProductsRepository {
   }
 
   private isRecordNotFound(error: unknown): boolean {
+    return this.hasPrismaErrorCode(error, 'P2025');
+  }
+
+  private hasPrismaErrorCode(error: unknown, code: string): boolean {
     return (
-      error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === 'P2025'
+      typeof error === 'object' &&
+      error !== null &&
+      'code' in error &&
+      error.code === code
     );
   }
 }
